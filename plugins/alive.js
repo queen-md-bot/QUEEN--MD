@@ -14,7 +14,7 @@ async(conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, send
         const message = await conn.sendMessage(from, { text: '*_⚡️ ᴘɪɴɢɪɴɢ ᴛᴏ sᴇʀᴠᴇʀ..._*' }, { quoted: mek });
         const endTime = Date.now();
         const ping = endTime - startTime;
-        await conn.sendMessage(from, { text: `🏓 *Pong!*\n⚡ Latency: ${ping}ms` }, { quoted: message });
+        await conn.sendMessage(from, { text: `🏓 *Pong!*\n⚡ Latency: ${ping}ms\n\n> © Powered by 👑 CHOUDHARY XMD` }, { quoted: message });
     } catch (e) {
         console.log(e);
         reply(`Error: ${e.message}`);
@@ -32,7 +32,7 @@ async(conn, mek, m, { from, reply }) => {
     try {
         await conn.sendMessage(from, { 
             image: { url: config.IMAGE_PATH },
-            caption: `*🦋⍣⃝🇰ʜᴀɴzada🕊*\n\n> ${config.BOT_FOOTER}`
+            caption: `*👑 CHOUDHARY XMD 🔥*\n\n> ${config.BOT_FOOTER}`
         }, { quoted: mek });
     } catch (e) {
         reply("Error: " + e.message);
