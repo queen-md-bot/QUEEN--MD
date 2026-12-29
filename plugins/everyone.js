@@ -1,4 +1,4 @@
-// KHAN MD
+// 👑 CHOUDHARY XMD
 
 const config = require('../config')
 const { cmd, commands } = require('../inconnuboy')
@@ -15,33 +15,26 @@ cmd({
 },
 async (conn, mek, m, { from, participants, reply, isGroup, isAdmins, isCreator, prefix, command, args, body }) => {
     try {
-        // ✅ Show typing presence
         await conn.sendPresenceUpdate('composing', from);
         
-        // ✅ Group check
         if (!isGroup) {
             await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
-            return reply("❌ This command can only be used in groups.");
+            return reply("❌ This command can only be used in groups.\n\n> © Powered by 👑 CHOUDHARY XMD");
         }
 
-        // ✅ Permission check (Admin OR Bot Owner)
         if (!isAdmins && !isCreator) {
             await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
-            return reply("❌ Only group admins or the bot owner can use this command.");
+            return reply("❌ Only group admins or the bot owner can use this command.\n\n> © Powered by 👑 CHOUDHARY XMD");
         }
 
-        // ✅ Fetch group info
         let groupInfo = await conn.groupMetadata(from).catch(() => null);
         if (!groupInfo) return reply("❌ Failed to fetch group information.");
 
-        // ✅ Extract message
         let message = body.slice(body.indexOf(command) + command.length).trim();
         if (!message) message = "Attention Everyone";
 
-        // Create message with @all mention
-        let teks = `@all ${message}`;
+        let teks = `@all ${message}\n\n> © Powered by 👑 CHOUDHARY XMD`;
 
-        // Send using new @all format
         await conn.sendMessage(from, { 
             text: teks,
             contextInfo: {
@@ -53,6 +46,6 @@ async (conn, mek, m, { from, participants, reply, isGroup, isAdmins, isCreator, 
 
     } catch (e) {
         console.error("Everyone Command Error:", e);
-        reply(`❌ *Error Occurred !!*\n\n${e.message || e}`);
+        reply(`❌ *Error Occurred !!*\n\n${e.message || e}\n\n> © Powered by 👑 CHOUDHARY XMD`);
     }
 });
