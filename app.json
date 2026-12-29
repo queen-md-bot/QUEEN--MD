@@ -1,0 +1,19 @@
+{
+  "name": "CHOUDHARY-XMD",
+  "description": "Choudhary XMD WhatsApp Bot (multi user, MongoDB session)",
+  "keywords": ["whatsapp", "bot", "choudhary-xmd"],
+  "env": {
+    "MONGODB_URI": {
+      "description": "MongoDB connection string (mongodb+srv://...)",
+      "required": true
+    },
+    "OWNER_NUMBER": {
+      "description": "Owner number with country code, no + (e.g. 923106236340)",
+      "required": false
+    },
+    "ADMIN_KEY": {
+      "description": "Secret key for admin routes (/disconnect, /connect-all, /active)",
+      "required": false
+    }
+  }
+}
