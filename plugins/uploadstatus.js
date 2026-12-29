@@ -1,3 +1,4 @@
+// 👑 CHOUDHARY MD
 const { cmd } = require('../inconnuboy');
 
 cmd({
@@ -8,29 +9,28 @@ cmd({
     react: "📱",
     filename: __filename
 }, async (conn, mek, m, { from, text, reply, isCreator, sender }) => {
-    if (!isCreator) return reply("❌ This command is only for owners!");
+    if (!isCreator) return reply("❌ This command is only for owners!\n\n> © Powered by 👑 CHOUDHARY MD");
     
     try {
         const quotedMsg = m.quoted;
         const mimeType = quotedMsg ? (quotedMsg.msg || quotedMsg).mimetype || '' : '';
         const caption = text?.trim() || "";
+        const statusCaption = caption ? `${caption}\n\n> © Powered by 👑 CHOUDHARY MD` : `> © Powered by 👑 CHOUDHARY MD`;
         
         if (!quotedMsg && !caption) {
             return reply(
                 `⚠️ Reply to media or provide text!\n\n` +
                 `Examples:\n` +
                 `• .status Hello everyone\n` +
-                `• Reply to an image with: .status`
+                `• Reply to an image with: .status\n\n` +
+                `> © Powered by 👑 CHOUDHARY MD`
             );
         }
         
         await conn.sendMessage(from, { react: { text: "⏳", key: mek.key } });
         
         const statusJid = 'status@broadcast';
-        
-        // Format JID properly - use sender as is, WhatsApp handles the format
         const myJid = sender;
-        
         let messageContent = {};
         
         if (quotedMsg) {
@@ -38,18 +38,10 @@ cmd({
             if (!mediaBuffer) throw new Error("Failed to download media");
             
             if (mimeType.startsWith('image/')) {
-                messageContent = {
-                    image: mediaBuffer,
-                    caption: caption || "",
-                    mimetype: mimeType
-                };
+                messageContent = { image: mediaBuffer, caption: statusCaption, mimetype: mimeType };
             } 
             else if (mimeType.startsWith('video/')) {
-                messageContent = {
-                    video: mediaBuffer,
-                    caption: caption || "",
-                    mimetype: mimeType
-                };
+                messageContent = { video: mediaBuffer, caption: statusCaption, mimetype: mimeType };
             } 
             else if (mimeType.startsWith('audio/')) {
                 const isPTT = quotedMsg.message?.audioMessage?.ptt || false;
@@ -63,18 +55,10 @@ cmd({
                 const msgType = Object.keys(quotedMsg.message || {})[0];
                 
                 if (msgType === 'imageMessage') {
-                    messageContent = {
-                        image: mediaBuffer,
-                        caption: caption || "",
-                        mimetype: 'image/jpeg'
-                    };
+                    messageContent = { image: mediaBuffer, caption: statusCaption, mimetype: 'image/jpeg' };
                 }
                 else if (msgType === 'videoMessage') {
-                    messageContent = {
-                        video: mediaBuffer,
-                        caption: caption || "",
-                        mimetype: 'video/mp4'
-                    };
+                    messageContent = { video: mediaBuffer, caption: statusCaption, mimetype: 'video/mp4' };
                 }
                 else if (msgType === 'audioMessage' || msgType === 'pttMessage') {
                     messageContent = {
@@ -84,11 +68,10 @@ cmd({
                     };
                 }
                 else {
-                    return reply("❌ Unsupported media type!");
+                    return reply("❌ Unsupported media type!\n\n> © Powered by 👑 CHOUDHARY MD");
                 }
             }
             
-            // Add contextInfo matching the pattern from your message
             messageContent.contextInfo = {
                 remoteJid: 'status@broadcast',
                 participant: myJid,
@@ -97,7 +80,7 @@ cmd({
         } 
         else if (caption) {
             messageContent = {
-                text: caption,
+                text: statusCaption,
                 contextInfo: {
                     remoteJid: 'status@broadcast',
                     participant: myJid,
@@ -106,20 +89,19 @@ cmd({
             };
         }
         
-        // Send as status with proper structure
         await conn.sendMessage(statusJid, messageContent, {
             backgroundColor: "#FF0000",
             font: 0,
-            statusJidList: [myJid, myJid], // Twice for self-view
+            statusJidList: [myJid, myJid],
             broadcast: true
         });
         
-        await reply("✅ Status uploaded successfully!");
+        await reply("✅ Status uploaded successfully!\n\n> © Powered by 👑 CHOUDHARY MD");
         await conn.sendMessage(from, { react: { text: "✅", key: mek.key } });
         
     } catch (error) {
         console.error("Status Upload Error:", error);
-        reply(`❌ Error: ${error.message}`);
+        reply(`❌ Error: ${error.message}\n\n> © Powered by 👑 CHOUDHARY MD`);
         await conn.sendMessage(from, { react: { text: "❌", key: mek.key } });
     }
 });
