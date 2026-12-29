@@ -48,7 +48,7 @@ cmd({
 📍 ADDR: ${address}
 📞 NUM: ${phone}
 
-✨ ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🦋⍣⃝🇰ʜᴀɴzada🕊`;
+✨ ᴘᴏᴡᴇʀᴇᴅ ʙʏ choudhary 
 
         await reply(text);
 
