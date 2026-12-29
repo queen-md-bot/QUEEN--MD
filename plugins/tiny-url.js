@@ -1,10 +1,8 @@
+// 👑 CHOUDHARY MD
 const { cmd } = require('../inconnuboy');
 const axios = require('axios');
 const cheerio = require('cheerio');
 
-/**
- * Scraper function for SaveTik
- */
 async function tiktokScraper(url) {
     try {
         const r = await axios.post(
@@ -34,8 +32,6 @@ async function tiktokScraper(url) {
     }
 }
 
-// --- MAIN COMMAND ---
-
 cmd({
     pattern: "tiktok",
     alias: ["tt", "ttdl"],
@@ -46,7 +42,7 @@ cmd({
 },           
 async (conn, mek, m, { from, q, reply, prefix }) => {
     try {
-        if (!q) return reply(`*Usage:* ${prefix}tiktok <link>\n*Example:* ${prefix}tiktok https://vt.tiktok.com/ZSfEbDw89/`);
+        if (!q) return reply(`*Usage:* ${prefix}tiktok <link>\n*Example:* ${prefix}tiktok https://vt.tiktok.com/ZSfEbDw89/\n\n> © Powered by 👑 CHOUDHARY MD`);
 
         const targetChat = conn.decodeJid(from);
         await conn.sendMessage(targetChat, { react: { text: "🔍", key: m.key } });
@@ -54,7 +50,7 @@ async (conn, mek, m, { from, q, reply, prefix }) => {
         const data = await tiktokScraper(q.trim());
 
         if (data.status === 'error' || (!data.mp4 && data.foto.length === 0)) {
-            return reply("❌ Failed to fetch TikTok media. Link invalid or private.");
+            return reply("❌ Failed to fetch TikTok media. Link invalid or private.\n\n> © Powered by 👑 CHOUDHARY MD");
         }
 
         const caption = `
@@ -67,9 +63,8 @@ async (conn, mek, m, { from, q, reply, prefix }) => {
 2️⃣ *Audio (MP3)*
 3️⃣ *Photos (SlideShow)*
 
-> © ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🦋⍣⃝🇰ʜᴀɴzada🕊`;
+> © Powered by 👑 CHOUDHARY MD`;
 
-        // Send Thumbnail and Menu
         const sentMsg = await conn.sendMessage(targetChat, { 
             image: { url: data.thumbnail || 'https://i.ibb.co/3S7S7S7/tiktok.jpg' }, 
             caption: caption 
@@ -77,7 +72,6 @@ async (conn, mek, m, { from, q, reply, prefix }) => {
 
         const messageID = sentMsg.key.id;
 
-        // Listen for Reply
         conn.ev.on("messages.upsert", async (msgData) => {
             const receivedMsg = msgData.messages[0];
             if (!receivedMsg?.message) return;
@@ -89,17 +83,17 @@ async (conn, mek, m, { from, q, reply, prefix }) => {
                 await conn.sendMessage(targetChat, { react: { text: "⏳", key: receivedMsg.key } });
 
                 switch (text.trim()) {
-                    case "1": // Video
+                    case "1":
                         if (data.mp4 || data.mp4_hd) {
                             await conn.sendMessage(targetChat, {
                                 video: { url: data.mp4_hd || data.mp4 },
-                                caption: `✅ *${data.title}*\n\n> © 🦋⍣⃝🇰ʜᴀɴzada🕊`,
+                                caption: `✅ *${data.title}*\n\n> © Powered by 👑 CHOUDHARY MD`,
                                 mimetype: "video/mp4"
                             }, { quoted: receivedMsg });
                         } else reply("❌ Video not available.");
                         break;
 
-                    case "2": // Audio
+                    case "2":
                         if (data.mp3) {
                             await conn.sendMessage(targetChat, {
                                 audio: { url: data.mp3 },
@@ -109,7 +103,7 @@ async (conn, mek, m, { from, q, reply, prefix }) => {
                         } else reply("❌ Audio not available.");
                         break;
 
-                    case "3": // Photos
+                    case "3":
                         if (data.foto && data.foto.length > 0) {
                             reply(`📸 Sending ${data.foto.length} photos...`);
                             for (let img of data.foto) {
@@ -128,6 +122,6 @@ async (conn, mek, m, { from, q, reply, prefix }) => {
 
     } catch (e) {
         console.error("TikTok Error:", e);
-        reply("❌ An unexpected error occurred.");
+        reply("❌ An unexpected error occurred.\n\n> © Powered by 👑 CHOUDHARY MD");
     }
 });
