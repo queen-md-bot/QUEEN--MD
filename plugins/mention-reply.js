@@ -1,10 +1,9 @@
-// Jawad Tech
+// 👑 CHOUDHARY MD
 
 const { cmd } = require('../inconnuboy');
 const config = require('../config');
 const converter = require('../lib/converter');
 
-// VoiceClip urls
 const voiceClips = [
   'https://files.catbox.moe/pw4yuu.mp3',
   'https://files.catbox.moe/tuueyw.mp3',
@@ -24,54 +23,35 @@ const voiceClips = [
   'https://files.catbox.moe/sr8k3y.mp3'
 ];
 
-// Fixed delay of 3 seconds
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-// 1. Auto reply when bot is mentioned in group
 cmd({
   on: "body"
 }, async (conn, m, store, { isGroup, botNumber2 }) => {
   try {
     const mek = m.mek || m;
     if (mek.key?.fromMe) return;
-
     if (config.MENTION_REPLY !== 'true' || !isGroup || !botNumber2) return;
-
     const mentioned = m.mentionedJid || [];
     if (!mentioned.includes(botNumber2)) return;
-
     const chatId = m.chat;
-
-    // Show recording animation
     await conn.sendPresenceUpdate('recording', chatId);
-
-    // Select random clip
     const randomClip = voiceClips[Math.floor(Math.random() * voiceClips.length)];
-
-    // Fetch audio
     const audioResponse = await fetch(randomClip);
     const arrayBuffer = await audioResponse.arrayBuffer();
     const audioBuffer = Buffer.from(arrayBuffer);
-
-    // Fixed 3-second delay before converting
     await delay(3000);
-
-    // Convert to PTT
     const pttAudio = await converter.toPTT(audioBuffer, 'mp3');
-
-    // Send voice note
     await conn.sendMessage(chatId, {
       audio: pttAudio,
       mimetype: 'audio/ogg; codecs=opus',
       ptt: true
     }, { quoted: m });
-
   } catch (e) {
     console.error('Error in mention reply:', e);
   }
 });
 
-// 2. Command: .mee / .me
 cmd({
   pattern: "mee",
   alias: ["me"],
@@ -82,33 +62,20 @@ cmd({
 }, async (conn, mek, m, { from, reply }) => {
   try {
     const chatId = from;
-
-    // Show recording animation
     await conn.sendPresenceUpdate('recording', chatId);
-
-    // Select random clip
     const randomClip = voiceClips[Math.floor(Math.random() * voiceClips.length)];
-
-    // Fetch audio
     const audioResponse = await fetch(randomClip);
     const arrayBuffer = await audioResponse.arrayBuffer();
     const audioBuffer = Buffer.from(arrayBuffer);
-
-    // Fixed 3-second delay before converting
     await delay(3000);
-
-    // Convert to PTT
     const pttAudio = await converter.toPTT(audioBuffer, 'mp3');
-
-    // Send voice note
     await conn.sendMessage(chatId, {
       audio: pttAudio,
       mimetype: 'audio/ogg; codecs=opus',
       ptt: true
     }, { quoted: m });
-
   } catch (e) {
     console.error('Error in mention command:', e);
-    await reply(`❌ Error: ${e.message}`);
+    await reply(`❌ Error: ${e.message}\n\n> © Powered by 👑 CHOUDHARY MD`);
   }
 });
