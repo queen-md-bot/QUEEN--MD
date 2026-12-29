@@ -1,6 +1,6 @@
+// 👑 CHOUDHARY MD
 const converter = require('../data/converter');
 const { cmd } = require('../inconnuboy');
-const fs = require("fs");
 
 cmd({
 pattern: 'tov',
@@ -9,61 +9,31 @@ desc: 'Convert media to voice message',
 category: 'audio',
 react: '🎙️',
 filename: __filename
-}, async (client, m, message, { from, isOwner, args, sender }) => {
+}, async (client, m, message, { from, reply }) => {
 
-if (!m.quoted) return;
+if (!m.quoted) return reply("⚠️ Kisi *video* ya *audio* ko reply karke *.tov* likho.\n\n> © Powered by 👑 CHOUDHARY MD");
 
 try {
 
-let targetJid = from;
-
-const input = args.join('').trim();
-const cleanInput = input.replace(/[^0-9@g.us]/g, '');
-
-let sudoList = [];
-if (fs.existsSync("./lib/sudo.json")) {
-    sudoList = JSON.parse(fs.readFileSync("./lib/sudo.json"));
-}
-const isSudo = sudoList.includes(sender);
-
-if (cleanInput) {
-
-    if (!isOwner && !isSudo) return;
-
-    if (cleanInput.includes('@g.us')) {
-        targetJid = cleanInput;
-    } 
-    
-    else if (cleanInput.length > 5) {
-
-        const formatted =
-            cleanInput.startsWith('0')
-                ? '92' + cleanInput.slice(1)
-                : cleanInput;
-
-        targetJid = formatted + '@s.whatsapp.net';
-    }
-}
-
 const buffer = await m.quoted.download();
-if (!buffer) return;
+if (!buffer) return reply("❌ Media download nahi hua.\n\n> © Powered by 👑 CHOUDHARY MD");
 
 const ext =
 m.quoted.mtype === 'videoMessage' ? 'mp4' :
 m.quoted.mtype === 'audioMessage' ? 'm4a' :
 null;
 
-if (!ext) return;
+if (!ext) return reply("⚠️ Sirf *video* ya *audio* ko voice bana sakta hun.\n\n> © Powered by 👑 CHOUDHARY MD");
 
-if (m.quoted.seconds && m.quoted.seconds > 600) return;
+if (m.quoted.seconds && m.quoted.seconds > 600) return reply("⚠️ 10 minute se lambi video/audio nahi chalegi.\n\n> © Powered by 👑 CHOUDHARY MD");
 
 const ptt = await converter.toPTT(buffer, ext);
 
-await client.sendMessage(targetJid, {
+await client.sendMessage(from, {
 audio: ptt,
 mimetype: 'audio/ogg; codecs=opus',
 ptt: true
-});
+}, { quoted: message });
 
 await client.sendMessage(from, {
 react: { text: "✅", key: message.key }
@@ -71,6 +41,7 @@ react: { text: "✅", key: message.key }
 
 } catch (e) {
 console.error('PTT Error:', e);
+reply("❌ Voice banane mein error aa gaya.\n\n> © Powered by 👑 CHOUDHARY MD");
 }
 
 });
