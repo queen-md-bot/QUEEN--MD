@@ -1,351 +1,48 @@
 const { cmd } = require('../inconnuboy');
 
-cmd({
-    pattern: "happy",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "😂",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '😂' });
-        const emojiMessages = [
-            "😃", "😄", "😁", "😊", "😎", "🥳",
-            "😸", "😹", "🌞", "🌈", "😃", "😄",
-            "😁", "😊", "😎", "🥳", "😸", "😹",
-            "🌞", "🌈", "😃", "😄", "😁", "😊"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
+async function animate(conn, from, start, frames, delay = 1000) {
+    const msg = await conn.sendMessage(from, { text: start });
+    for (const line of frames) {
+        await new Promise(r => setTimeout(r, delay));
+        await conn.relayMessage(from, {
+            protocolMessage: {
+                key: msg.key,
+                type: 14,
+                editedMessage: { conversation: line }
+            }
+        }, {});
     }
+}
+
+const fun = (pattern, react, start, frames, delay) => cmd({
+    pattern, desc: "Displays a dynamic edit msg for fun.", category: "fun", react, filename: __filename
+}, async (conn, mek, m, { from, reply }) => {
+    try { await animate(conn, from, start, frames, delay); }
+    catch (e) { console.log(e); reply(`❌ *Error!* ${e.message}\n\n> © Powered by 👑 CHOUDHARY XMD`); }
 });
 
-cmd({
-    pattern: "heart",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "❤️",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '🖤' });
-        const emojiMessages = [
-            "💖", "💗", "💕", "🩷", "💛", "💚",
-            "🩵", "💙", "💜", "🖤", "🩶", "🤍",
-            "🤎", "❤️‍🔥", "💞", "💓", "💘", "💝",
-            "♥️", "💟", "❤️‍🩹", "❤️"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
-    }
-});
-
-cmd({
-    pattern: "angry",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "🤡",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '👽' });
-        const emojiMessages = [
-            "😡", "😠", "🤬", "😤", "😾", "😡",
-            "😠", "🤬", "😤", "😾"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
-    }
-});
-
-cmd({
-    pattern: "sad",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "😶",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '😔' });
-        const emojiMessages = [
-            "🥺", "😟", "😕", "😖", "😫", "🙁",
-            "😩", "😥", "😓", "😪", "😢", "😔",
-            "😞", "😭", "💔", "😭", "😿"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
-    }
-});
-
-cmd({
-    pattern: "shy",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "🧐",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '🧐' });
-        const emojiMessages = [
-            "😳", "😊", "😶", "🙈", "🙊",
-            "😳", "😊", "😶", "🙈", "🙊"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
-    }
-});
-
-cmd({
-    pattern: "moon",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "🌚",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '🌝' });
-        const emojiMessages = [
-            "🌗", "🌘", "🌑", "🌒", "🌓", "🌔",
-            "🌕", "🌖", "🌗", "🌘", "🌑", "🌒",
-            "🌓", "🌔", "🌕", "🌖", "🌗", "🌘",
-            "🌑", "🌒", "🌓", "🌔", "🌕", "🌖",
-            "🌗", "🌘", "🌑", "🌒", "🌓", "🌔",
-            "🌕", "🌖", "🌝🌚"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
-    }
-});
-
-cmd({
-    pattern: "confused",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "🤔",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '🤔' });
-        const emojiMessages = [
-            "😕", "😟", "😵", "🤔", "😖", 
-            "😲", "😦", "🤷", "🤷‍♂️", "🤷‍♀️"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
-    }
-});
-
-cmd({
-    pattern: "hot",
-    desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
-    react: "💋",
-    filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
-    try {
-        const loadingMessage = await conn.sendMessage(from, { text: '💋' });
-        const emojiMessages = [
-            "🥵", "❤️", "💋", "😫", "🤤", 
-            "😋", "🥵", "🥶", "🙊", "😻", 
-            "🙈", "💋", "🫂", "🫀", "👅", 
-            "👄", "💋"
-        ];
-
-        for (const line of emojiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: line,
-                        },
-                    },
-                },
-                {}
-            );
-        }
-    } catch (e) {
-        console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
-    }
-});
+fun("happy", "😂", "😂", ["😃","😄","😁","😊","😎","🥳","😸","😹","🌞","🌈","😃","😄","😁","😊","😎","🥳","😸","😹","🌞","🌈","😃","😄","😁","😊"]);
+fun("heart", "❤️", "🖤", ["💖","💗","💕","🩷","💛","💚","🩵","💙","💜","🖤","🩶","🤍","🤎","❤️‍🔥","💞","💓","💘","💝","♥️","💟","❤️‍🩹","❤️"]);
+fun("angry", "🤡", "👽", ["😡","😠","🤬","😤","😾","😡","😠","🤬","😤","😾"]);
+fun("sad", "😶", "😔", ["🥺","😟","😕","😖","😫","🙁","😩","😥","😓","😪","😢","😔","😞","😭","💔","😭","😿"]);
+fun("shy", "🧐", "🧐", ["😳","😊","😶","🙈","🙊","😳","😊","😶","🙈","🙊"]);
+fun("moon", "🌚", "🌝", ["🌗","🌘","🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘","🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘","🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘","🌑","🌒","🌓","🌔","🌕","🌖","🌝🌚"]);
+fun("confused", "🤔", "🤔", ["😕","😟","😵","🤔","😖","😲","😦","🤷","🤷‍♂️","🤷‍♀️"]);
+fun("hot", "💋", "💋", ["🥵","❤️","💋","😫","🤤","😋","🥵","🥶","🙊","😻","🙈","💋","🫂","🫀","👅","👄","💋"]);
 
 cmd({
     pattern: "nikal",
     desc: "Displays a dynamic edit msg for fun.",
-    category: "tools",
+    category: "fun",
     react: "🗿",
     filename: __filename
-},
-async (conn, mek, m, { from, reply }) => {
+}, async (conn, mek, m, { from, reply }) => {
     try {
-        const loadingMessage = await conn.sendMessage(from, { text: '🦋⍣⃝🇰ʜᴀɴzada🕊🗿' });
-        
-        const asciiMessages = [
-            "⠀⠀⠀⣠⣶⡾⠏⠉⠙⠳⢦⡀⠀⠀⠀⢠⠞⠉⠙⠲⡀⠀\n ⠀⣴⠿⠏⠀⠀⠀⠀⠀     ⢳⡀⠀⡏⠀⠀⠀   ⠀  ⢷\n⢠⣟⣋⡀⢀⣀⣀⡀⠀⣀⡀   ⣧⠀⢸⠀⠀⠀  ⠀    ⡇\n⢸⣯⡭⠁⠸⣛⣟⠆⡴⣻⡲     ⣿  ⣸   Nikal   ⡇\n ⣟⣿⡭⠀⠀⠀⠀⠀⢱⠀⠀      ⣿  ⢹⠀          ⡇\n  ⠙⢿⣯⠄⠀⠀⠀__⠀   ⠀   ⡿ ⠀⡇⠀⠀⠀⠀    ⡼\n⠀⠀⠀⠹⣶⠆⠀⠀⠀⠀⠀⡴⠃⠀   ⠘⠤⣄⣠⠞⠀\n⠀⠀⠀⠀⢸⣷⡦⢤⡤⢤⣞⣁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⢀⣤⣴⣿⣏⠁⠀⠀⠸⣏⢯⣷⣖⣦⡀⠀⠀⠀⠀⠀⠀\n⢀⣾⣽⣿⣿⣿⣿⠛⢲⣶⣾⢉⡷⣿⣿⠵⣿⠀⠀⠀⠀⠀⠀\n⣼⣿⠍⠉⣿⡭⠉⠙⢺⣇⣼⡏⠀⠀ ⠀⣄⢸⠀⠀⠀⠀⠀⠀", 
-            "⠀⠀⠀⣠⣶⡾⠏⠉⠙⠳⢦⡀⠀⠀⠀⢠⠞⠉⠙⠲⡀⠀\n ⠀⣴⠿⠏⠀⠀⠀⠀⠀  ⠀  ⢳⡀⠀⡏⠀⠀⠀   ⠀  ⢷\n⢠⣟⣋⡀⢀⣀⣀⡀⠀⣀⡀   ⣧⠀⢸⠀⠀⠀       ⡇\n⢸⣯⡭⠁⠸⣛⣟⠆⡴⣻⡲     ⣿  ⣸   Lavde   ⡇\n ⣟⣿⡭⠀⠀⠀⠀⠀⢱⠀⠀      ⣿  ⢹⠀          ⡇\n  ⠙⢿⣯⠄⠀⠀|__|⠀⠀   ⡿ ⠀⡇⠀⠀⠀⠀    ⡼\n⠀⠀⠀⠹⣶⠆⠀⠀⠀⠀⠀⡴⠃⠀   ⠘⠤⣄⣠⠞⠀\n⠀⠀⠀⠀⢸⣷⡦⢤⡤⢤⣞⣁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⢀⣤⣴⣿⣏⠁⠀⠀⠸⣏⢯⣷⣖⣦⡀⠀⠀⠀⠀⠀⠀\n⢀⣾⣽⣿⣿⣿⣿⠛⢲⣶⣾⢉⡷⣿⣿⠵⣿⠀⠀⠀⠀⠀⠀\n⣼⣿⠍⠉⣿⡭⠉⠙⢺⣇⣼⡏⠀⠀ ⠀⣄⢸⠀⠀⠀⠀⠀⠀", 
-            "⠀⠀⠀⣠⣶⡾⠏⠉⠙⠳⢦⡀⠀⠀⠀⢠⠞⠉⠙⠲⡀⠀\n ⠀⣴⠿⠏⠀⠀     ⠀   ⢳⡀⠀⡏⠀⠀    ⠀  ⢷\n⢠⣟⣋⡀⢀⣀⣀⡀⠀⣀⡀   ⣧⠀⢸⠀⠀⠀⠀      ⡇\n⢸⣯⡭⠁⠸⣛⣟⠆⡴⣻⡲    ⣿  ⣸   Pehli   ⡇\n ⣟⣿⡭⠀⠀⠀⠀⠀⢱⠀⠀     ⣿  ⢹⠀           ⡇\n  ⠙⢿⣯⠄⠀⠀(P)⠀⠀     ⡿ ⠀⡇⠀⠀⠀⠀    ⡼\n⠀⠀⠀⠹⣶⠆⠀⠀⠀⠀⠀⡴⠃⠀   ⠘⠤⣄⣠⠞⠀\n⠀⠀⠀⠀⢸⣷⡦⢤⡤⢤⣞⣁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⢀⣤⣴⣿⣏⠁⠀⠀⠸⣏⢯⣷⣖⣦⡀⠀⠀⠀⠀⠀⠀\n⢀⣾⣽⣿⣿⣿⣿⠛⢲⣶⣾⢉⡷⣿⣿⠵⣿⠀⠀⠀⠀⠀⠀\n⣼⣿⠍⠉⣿⡭⠉⠙⢺⣇⣼⡏⠀⠀ ⠀⣄⢸⠀⠀⠀⠀⠀⠀", 
-            "⠀⠀⠀⣠⣶⡾⠏⠉⠙⠳⢦⡀⠀⠀⠀⢠⠞⠉⠙⠲⡀⠀\n ⠀⣴⠿⠏⠀⠀     ⠀   ⢳⡀⠀⡏⠀⠀    ⠀  ⢷\n⢠⣟⣋⡀⢀⣀⣀⡀⠀⣀⡀   ⣧⠀⢸⠀   ⠀     ⡇\n⢸⣯⡭⠁⠸⣛⣟⠆⡴⣻⡲    ⣿  ⣸  Fursat  ⡇\n ⣟⣿⡭⠀⠀⠀⠀⠀⢱⠀        ⣿  ⢹⠀          ⡇\n  ⠙⢿⣯⠄⠀⠀⠀__ ⠀  ⠀   ⡿ ⠀⡇⠀⠀⠀⠀    ⡼\n⠀⠀⠀⠹⣶⠆⠀⠀⠀⠀⠀⡴⠃⠀   ⠘⠤⣄⣠⠞⠀\n⠀⠀⠀⠀⢸⣷⡦⢤⡤⢤⣞⣁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⢀⣤⣴⣿⣏⠁⠀⠀⠸⣏⢯⣷⣖⣦⡀⠀⠀⠀⠀⠀⠀\n⢀⣾⣽⣿⣿⣿⣿⠛⢲⣶⣾⢉⡷⣿⣿⠵⣿⠀⠀⠀⠀⠀⠀\n⣼⣿⠍⠉⣿⡭⠉⠙⢺⣇⣼⡏⠀⠀ ⠀⣄⢸⠀⠀⠀⠀⠀⠀", 
-            "⠀⠀⠀⣠⣶⡾⠏⠉⠙⠳⢦⡀⠀⠀⠀⢠⠞⠉⠙⠲⡀⠀\n ⠀⣴⠿⠏⠀⠀⠀⠀⠀      ⢳⡀⠀⡏⠀⠀    ⠀  ⢷\n⢠⣟⣋⡀⢀⣀⣀⡀⠀⣀⡀   ⣧⠀⢸⠀⠀ ⠀      ⡇\n⢸⣯⡭⠁⠸⣛⣟⠆⡴⣻⡲    ⣿  ⣸  Meeee   ⡇\n ⣟⣿⡭⠀⠀⠀⠀⠀⢱⠀⠀       ⣿  ⢹⠀          ⡇\n  ⠙⢿⣯⠄⠀⠀|__| ⠀    ⡿ ⠀⡇⠀⠀⠀⠀    ⡼\n⠀⠀⠀⠹⣶⠆⠀⠀⠀⠀⠀⡴⠃⠀   ⠘⠤⣄⣠⠞⠀\n⠀⠀⠀⠀⢸⣷⡦⢤⡤⢤⣞⣁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⢀⣤⣴⣿⣏⠁⠀⠀⠸⣏⢯⣷⣖⣦⡀⠀⠀⠀⠀⠀⠀\n⢀⣾⣽⣿⣿⣿⣿⠛⢲⣶⣾⢉⡷⣿⣿⠵⣿⠀⠀⠀⠀⠀⠀\n⣼⣿⠍⠉⣿⡭⠉⠙⢺⣇⣼⡏⠀⠀ ⠀⣄⢸⠀⠀⠀⠀⠀⠀", 
-            "⠀⠀⠀⣠⣶⡾⠏⠉⠙⠳⢦⡀⠀⠀⠀⢠⠞⠉⠙⠲⡀⠀\n ⠀⣴⠿⠏⠀⠀⠀⠀   ⠀  ⠀⢳⡀⠀⡏⠀⠀       ⢷\n⢠⣟⣋⡀⢀⣀⣀⡀⠀⣀⡀   ⣧⠀⢸⠀  ⠀       ⡇\n⢸⣯⡭⠁⠸⣛⣟⠆⡴⣻⡲   ⣿  ⣸   Nikal   ⡇\n ⣟⣿⡭⠀⠀⠀⠀⠀⢱⠀       ⣿  ⢹⠀           ⡇\n  ⠙⢿⣯⠄⠀⠀lodu⠀⠀   ⡿ ⠀⡇⠀⠀⠀⠀   ⡼\n⠀⠀⠀⠹⣶⠆⠀⠀⠀⠀⠀  ⡴⠃⠀   ⠘⠤⣄⣠⠞⠀\n⠀⠀⠀⠀⢸⣷⡦⢤⡤⢤⣞⣁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n⠀⢀⣤⣴⣿⣏⠁⠀⠀⠸⣏⢯⣷⣖⣦⡀⠀⠀⠀⠀⠀⠀\n⢀⣾⣽⣿⣿⣿⣿⠛⢲⣶⣾⢉⡷⣿⣿⠵⣿⠀⠀⠀⠀⠀⠀\n⣼⣿⠍⠉⣿⡭⠉⠙⢺⣇⣼⡏⠀⠀ ⠀⣄⢸⠀"
-        ];
-
-        for (const asciiMessage of asciiMessages) {
-            await new Promise(resolve => setTimeout(resolve, 500));
-            await conn.relayMessage(
-                from,
-                {
-                    protocolMessage: {
-                        key: loadingMessage.key,
-                        type: 14,
-                        editedMessage: {
-                            conversation: asciiMessage,
-                        },
-                    },
-                },
-                {}
-            );
-        }
+        const art = (word) => `   ⣠⣶⡾⠏⠉⠙⠳⢦⡀   ⢠⠞⠉⠙⠲⡀ \n  ⣴⠿⠏          ⢳⡀ ⡏         ⢷\n⢠⣟⣋⡀⢀⣀⣀⡀ ⣀⡀   ⣧ ⢸          ⡇\n⢸⣯⡭⠁⠸⣛⣟⠆⡴⣻⡲     ⣿  ⣸   ${word}   ⡇\n ⣟⣿⡭     ⢱        ⣿  ⢹           ⡇\n  ⠙⢿⣯⠄   __        ⡿  ⡇        ⡼\n   ⠹⣶⠆     ⡴⠃    ⠘⠤⣄⣠⠞ \n    ⢸⣷⡦⢤⡤⢤⣞⣁          \n ⢀⣤⣴⣿⣏⠁  ⠸⣏⢯⣷⣖⣦⡀      \n⢀⣾⣽⣿⣿⣿⣿⠛⢲⣶⣾⢉⡷⣿⣿⠵⣿      \n⣼⣿⠍⠉⣿⡭⠉⠙⢺⣇⣼⡏    ⣄⢸      `;
+        await animate(conn, from, '👑 CHOUDHARY XMD 🗿',
+            ["Nikal", "Lavde", "Pehli", "Fursat", "Meeee", "Nikal"].map(art), 500);
     } catch (e) {
         console.log(e);
-        reply(`❌ *Error!* ${e.message}`);
+        reply(`❌ *Error!* ${e.message}\n\n> © Powered by 👑 CHOUDHARY XMD`);
     }
 });
-
