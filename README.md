@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://instasize.com/api/image/1ac113fbdb75ceb9709ad75e4b61b3c1cdd224491bfc9f733d0a81a07d4b1ec1.jpeg width="100%" />
+  <img src=" width="100%" />
 </p>
 
 <h1 align="center">👑 CHOUDHARY XMD MINI BOT 👑</h1>
