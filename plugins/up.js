@@ -1,3 +1,4 @@
+// 👑 CHOUDHARY MD
 const { cmd } = require('../inconnuboy');
 
 cmd({
@@ -10,10 +11,7 @@ cmd({
 },
 async (conn, mek, m, { from, reply }) => {
     try {
-        // ⏳ React - processing
         await conn.sendMessage(from, { react: { text: '⏳', key: m.key } });
-        
-        // 1000ms delay to ensure react is visible
         await new Promise(resolve => setTimeout(resolve, 1000));
 
         const formatUptime = (seconds) => {
@@ -34,24 +32,18 @@ async (conn, mek, m, { from, reply }) => {
         const uptime = formatUptime(process.uptime());
         
         await conn.sendMessage(from, { 
-            text: `⏱️ *Uptime:* ${uptime}`,
+            text: `👑 *CHOUDHARY MD*\n\n⏱️ *Uptime:* ${uptime}\n\n> © Powered by 👑 CHOUDHARY MD`,
             contextInfo: {
-                isForwarded: true,
-                forwardingScore: 999,
                 mentionedJid: [m.sender]
             }
         }, { quoted: mek });
 
-        // 800ms delay before success react
         await new Promise(resolve => setTimeout(resolve, 800));
-        
-        // ✅ React - success
         await conn.sendMessage(from, { react: { text: '✅', key: m.key } });
 
     } catch (e) {
         console.error("Error in uptime command:", e);
-        // ❌ React - error
         await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
-        await reply(`❌ Error checking uptime: ${e.message}`);
+        await reply(`❌ Error checking uptime: ${e.message}\n\n> © Powered by 👑 CHOUDHARY MD`);
     }
 });
