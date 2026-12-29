@@ -1,6 +1,7 @@
 const { cmd, commands } = require('../inconnuboy');
 const config = require('../config');
 
+// 👑 CHOUDHARY MD
 cmd({
     pattern: "repo",
     alias: ["sc", "script", "source"],
@@ -10,9 +11,10 @@ cmd({
     filename: __filename
 }, async (conn, mek, m, { from, reply }) => {
     try {
-        let repoText = `*╭────⬡ ${config.BOT_NAME} ⬡────⭓*
-*├▢ 📂 Repository:* 🦋⍣⃝🇰ʜᴀɴzada🕊
-*├▢ 👨‍💻 Owner:* ${config.OWNER_NAME}
+        let repoText = `*╭────⬡ 👑 CHOUDHARY MD ⬡────⭓*
+*├▢ 📂 Repository:* 👑 CHOUDHARY MD
+*├▢ 👨‍💻 Owner:* CHOUDHARY
+*├▢ 📞 Number:* 923106236340
 *├▢ 🏷️ Version:* 1.0
 *╰─────────────────⭓*
 
@@ -20,26 +22,18 @@ cmd({
 *├▢ 🌐 Web:* ${config.APP_URL || ''}
 *╰────────────────*
 
-> *© Powered by 🦋⍣⃝🇰ʜᴀɴzada🕊*`;
+> *© Powered by 👑 CHOUDHARY MD*`;
 
         await conn.sendMessage(from, {
             image: { url: config.MENU_IMAGE_URL || 'https://up6.cc/2026/06/178265938722861.jpg' },
             caption: repoText,
             contextInfo: {
-                mentionedJid: [m.sender],
-                forwardingScore: 999,
-                isForwarded: true,
-                forwardedNewsletterMessageInfo: {
-                    newsletterJid: '120363401706347293@newsletter',
-                    newsletterName: config.BOT_NAME,
-                    serverMessageId: 143
-                }
+                mentionedJid: [m.sender]
             }
         }, { quoted: mek });
 
     } catch (e) {
         console.log(e);
-        reply(`❌ Error: ${e.message}`);
+        reply(`❌ Error: ${e.message}\n\n> © Powered by 👑 CHOUDHARY MD`);
     }
 });
-
