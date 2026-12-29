@@ -1,3 +1,4 @@
+// 👑 CHOUDHARY MD - Audio Converter
 const fs = require('fs');
 const path = require('path');
 const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path;
@@ -22,8 +23,9 @@ class AudioConverter {
     }
 
     async convert(buffer, args, ext, ext2) {
-        const inputPath = path.join(this.tempDir, `${Date.now()}.${ext}`);
-        const outputPath = path.join(this.tempDir, `${Date.now()}.${ext2}`);
+        const id = Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        const inputPath = path.join(this.tempDir, `${id}.${ext}`);
+        const outputPath = path.join(this.tempDir, `${id}_out.${ext2}`);
 
         try {
             await fs.promises.writeFile(inputPath, buffer);
