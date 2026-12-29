@@ -4,6 +4,7 @@ const { downloadContentFromMessage } = require('@whiskeysockets/baileys')
 cmd({
     pattern: "vv",
     react: "🥺",
+    desc: "View once message open karo",
     category: "owner",
     filename: __filename
 },
@@ -15,7 +16,7 @@ async (conn, mek, m, { from, reply }) => {
             mek.message?.videoMessage?.contextInfo?.quotedMessage
 
         if (!quoted)
-            return reply("⚠️ Reply to a view once message")
+            return reply("⚠️ Reply to a view once message\n\n> © Powered by 👑 CHOUDHARY XMD")
 
         let msg = quoted
 
@@ -36,10 +37,18 @@ async (conn, mek, m, { from, reply }) => {
             buffer = Buffer.concat([buffer, chunk])
         }
 
-        await conn.sendMessage(from, { [type.replace('Message','')]: buffer })
+        const mediaType = type.replace('Message','')
+        if (mediaType === 'image' || mediaType === 'video') {
+            await conn.sendMessage(from, { 
+                [mediaType]: buffer,
+                caption: `👑 *CHOUDHARY XMD*\n\n> © Powered by 👑 CHOUDHARY XMD`
+            }, { quoted: mek })
+        } else {
+            await conn.sendMessage(from, { [mediaType]: buffer }, { quoted: mek })
+        }
 
     } catch (e) {
         console.log(e)
-        reply("Error")
+        reply("Error\n\n> © Powered by 👑 CHOUDHARY XMD")
     }
 })
