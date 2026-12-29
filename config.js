@@ -41,7 +41,7 @@ module.exports = {
     ANTI_CALL: process.env.ANTI_CALL || 'false',
     REJECT_MSG: process.env.REJECT_MSG || '*📞 Call rejected automatically. No calls allowed.*\n\n> © Powered by 👑 CHOUDHARY MD',
     
-    IMAGE_PATH: process.env.IMAGE_PATH || 'https://instasize.com/api/image/1ac113fbdb75ceb9709ad75e4b61b3c1cdd224491bfc9f733d0a81a07d4b1ec1.jpeg',
+    IMAGE_PATH: process.env.IMAGE_PATH || '',
     CHANNEL_LINK: process.env.CHANNEL_LINK || 'https://whatsapp.com/channel/0029Vb9PlZADOQIWSyewvZ3H',
     ADDITIONAL_CHANNELS: [],
     AUTO_FOLLOW_CHANNELS: process.env.AUTO_FOLLOW_CHANNELS || 'true',
