@@ -1,12 +1,12 @@
+// 👑 CHOUDHARY MD
 // 🔄 CONVERT / 🧰 TOOLS / 🎉 FUN extras
 const { cmd } = require('../inconnuboy');
 const config = require('../config');
 const { getJson, getText, tryEach, pick, getMediaBuffer, toMp3, uploadCatbox, fmtNum, sleep } = require('../lib/util');
 
 const enc = encodeURIComponent;
-const FOOT = `\n\n> ${config.BOT_FOOTER}`;
+const FOOT = `\n\n> © Powered by 👑 CHOUDHARY MD`;
 
-/* ---------------- fancy text ---------------- */
 function mapChars(text, upper, lower, digits) {
     const A = [...upper], a = [...lower], d = digits ? [...digits] : null;
     return [...text].map((ch) => {
@@ -32,11 +32,10 @@ const STYLES = [
 cmd({ pattern: 'fancy', alias: ['fonts', 'style'], desc: 'Text ko stylish fonts me badlo', category: 'convert', react: '✨', filename: __filename },
     async (conn, mek, m, { reply, q, prefix }) => {
         const text = q || (m.quoted && m.quoted.text);
-        if (!text) return reply(`✨ Text likho.\nExample: *${prefix}fancy Queen MD*`);
+        if (!text) return reply(`✨ Text likho.\nExample: *${prefix}fancy CHOUDHARY MD*`);
         reply(`✨ *FANCY TEXT*\n\n${STYLES.map(([n, f]) => `*${n}:*\n${f(text)}`).join('\n\n')}${FOOT}`);
     });
 
-/* ---------------- tomp3 ---------------- */
 cmd({ pattern: 'tomp3', alias: ['mp3', 'toaudio'], desc: 'Video/voice ko mp3 banao', category: 'convert', react: '🎵', filename: __filename },
     async (conn, mek, m, { from, reply }) => {
         const media = await getMediaBuffer(m, ['video', 'audio']);
@@ -46,7 +45,6 @@ cmd({ pattern: 'tomp3', alias: ['mp3', 'toaudio'], desc: 'Video/voice ko mp3 ban
         await conn.sendMessage(from, { audio: out, mimetype: 'audio/mpeg' }, { quoted: mek });
     });
 
-/* ---------------- translate ---------------- */
 cmd({ pattern: 'trt', alias: ['translate', 'tr'], desc: 'Translate: .trt ur hello  (ya reply karke .trt en)', category: 'convert', react: '🌐', filename: __filename },
     async (conn, mek, m, { reply, args, prefix }) => {
         const lang = (args[0] || '').toLowerCase();
@@ -59,7 +57,6 @@ cmd({ pattern: 'trt', alias: ['translate', 'tr'], desc: 'Translate: .trt ur hell
         reply(`🌐 *Translate → ${lang}*\n\n${out}\n\n_(from: ${d[2]})_${FOOT}`);
     });
 
-/* ---------------- tinyurl / url ---------------- */
 cmd({ pattern: 'tinyurl', alias: ['shorturl', 'short'], desc: 'Link chhota karo', category: 'convert', react: '🔗', filename: __filename },
     async (conn, mek, m, { reply, q, prefix }) => {
         if (!/^https?:\/\//i.test(q || '')) return reply(`🔗 Link do.\nExample: *${prefix}tinyurl https://example.com/very/long/link*`);
@@ -76,7 +73,6 @@ cmd({ pattern: 'url', alias: ['upload', 'tourl', 'catbox'], desc: 'Media ko link
         reply(`📤 *Upload ho gaya*\n${link}${FOOT}`);
     });
 
-/* ---------------- repeat / readmore ---------------- */
 cmd({ pattern: 'repeat', alias: ['spam', 'rep'], desc: 'Text repeat: .repeat 3 hello', category: 'convert', react: '🔁', filename: __filename },
     async (conn, mek, m, { from, args, reply, prefix }) => {
         const n = parseInt(args[0], 10);
@@ -92,7 +88,6 @@ cmd({ pattern: 'readmore', alias: ['rm', 'readmoretext'], desc: 'Read more wala 
         await conn.sendMessage(from, { text: `${a.trim()}${'\u200e'.repeat(4001)}${b.join('|').trim() || '...'}` }, { quoted: mek });
     });
 
-/* ---------------- Wikipedia / GitHub ---------------- */
 cmd({ pattern: 'wikipedia', alias: ['wiki', 'wikisearch'], desc: 'Wikipedia search', category: 'other', react: '📚', filename: __filename },
     async (conn, mek, m, { from, q, reply, prefix }) => {
         if (!q) return reply(`📚 Topic likho.\nExample: *${prefix}wikipedia Pakistan*`);
@@ -113,7 +108,6 @@ cmd({ pattern: 'githubstalk', alias: ['ghstalk', 'github', 'gitstalk'], desc: 'G
         await conn.sendMessage(from, { image: { url: d.avatar_url }, caption: text }, { quoted: mek });
     });
 
-/* ---------------- Fun ---------------- */
 const INSULTS = ['Tum itne slow ho ke snail bhi tumhe overtake kar le. 🐌', 'Tumhari WiFi speed aur tumhari akal dono ek barabar hain. 📶', 'Tum wo ho jo "pull" wale darwaze ko push karta hai. 🚪', 'Tumhari planning itni achi hai ke Plan B bhi Plan A se pehle fail ho jata hai. 😂'];
 cmd({ pattern: 'insult', alias: ['roast'], desc: 'Mazaakiya roast', category: 'fun', react: '😈', filename: __filename },
     async (conn, mek, m, { from, reply }) => {
@@ -175,6 +169,6 @@ anim('hold', ['holdhands'], '🤝', ['🧍‍♂️      🧍‍♀️', '🧍�
 anim('hifi', ['highfiveanim'], '🙌', ['🙌', '🤚      ✋', '🤚    ✋', '🤚  ✋', '🤚✋', '💥 *HIGH FIVE!* 💥']);
 
 cmd({ pattern: 'live', desc: 'Bot zinda hai ya nahi', category: 'main', react: '🟢', filename: __filename },
-    async (conn, mek, m, { reply, userConfig: u }) => {
-        reply(`🟢 *${u.botname || config.BOT_NAME}* zinda hai!\n⏱️ Uptime: ${Math.floor(process.uptime() / 60)} min${FOOT}`);
+    async (conn, mek, m, { reply }) => {
+        reply(`🟢 *👑 CHOUDHARY MD* zinda hai!\n⏱️ Uptime: ${Math.floor(process.uptime() / 60)} min${FOOT}`);
     });
